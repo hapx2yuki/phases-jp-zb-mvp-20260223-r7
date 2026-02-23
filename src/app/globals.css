@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f8fb;
+  --foreground: #0f172a;
+  --panel: #ffffff;
+  --panel-soft: #edf2f7;
+  --line: #d9e2ec;
+  --accent: #0f4c81;
+  --accent-soft: #dceeff;
+  --ok: #0f8b6d;
+  --warn: #c2410c;
+  --focus: #1d4ed8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-noto-sans-jp);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+body {
+  background:
+    radial-gradient(1200px 540px at 12% -8%, #d6ecff 0%, transparent 55%),
+    radial-gradient(1000px 400px at 92% -4%, #f9e6d1 0%, transparent 52%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-noto-sans-jp), "Hiragino Kaku Gothic ProN", sans-serif;
+}
+
+* {
+  border-color: var(--line);
+}
+
+.mono {
+  font-family: var(--font-jetbrains-mono), "SFMono-Regular", Menlo, monospace;
+}
+
+.dashboard-shell {
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 88%, #ffffff 12%);
+  box-shadow: 0 22px 55px -28px rgb(15 23 42 / 0.35);
+  backdrop-filter: blur(4px);
+}
+
+.kpi-card {
+  background: linear-gradient(145deg, #ffffff, #f8fbff);
+  border: 1px solid var(--line);
+}
+
+.status-ok {
+  color: var(--ok);
+}
+
+.status-warn {
+  color: var(--warn);
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
